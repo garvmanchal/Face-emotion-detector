@@ -1,0 +1,7 @@
+FastApi
+uvicorn
+middleware
+face recognition
+cv2
+numpy
+deepface

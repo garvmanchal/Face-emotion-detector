@@ -10,7 +10,7 @@ import os
 
 app = FastAPI()
 
-
+    
 # CORS for frontend
 app.add_middleware(
     CORSMiddleware,
@@ -33,6 +33,7 @@ people = {
     "Garv": "grv3232.jpeg",
     "Aashi": "aashi.jpeg",
     "Raj": "raj.jpeg",
+   
 }
 
 
@@ -57,7 +58,7 @@ if not os.path.exists(csv_filename):
     with open(csv_filename, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["Name", "Emotion", "Confidence", "Time"])
-
+    
 
 #  IMPROVED EMOTION DETECTION FUNCTION 
 def detect_emotion(face_img, face_location=None):
