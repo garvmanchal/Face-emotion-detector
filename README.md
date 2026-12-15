@@ -1,122 +1,103 @@
-AI Face Emotion & Attendance System (Full Stack + FastAPI)
-🚀 Overview
+# AI Face Recognition, Emotion Detection & Attendance System
 
-This project is a Full-Stack AI-based Face Recognition & Emotion Detection System powered by FastAPI backend and Computer Vision models.
-It captures real-time images via webcam, identifies the person, detects their emotion, and logs attendance automatically.
+A full-stack app that recognizes a person from a webcam frame, detects their emotion, greets them by name and logs attendance automatically. React frontend, FastAPI backend.
 
-🧠 Backend Intelligence (Core Highlight 🔥)
+<!-- Add a screenshot or demo GIF here:
+![Demo](docs/demo.gif)
+-->
 
-Your backend is built using FastAPI and integrates:
+## Features
 
-Face Recognition (identity detection)
-Emotion Analysis (DeepFace model)
-Attendance Logging (CSV system)
-Real-time camera capture
+- Face recognition using stored face encodings (`face_recognition`)
+- Emotion detection with DeepFace
+- Personalized spoken greeting in the browser (Web Speech API)
+- Automatic attendance logging to a dated CSV file
+- FastAPI endpoints with CORS enabled for the React frontend
 
-🔥 Key Features
-🎥 Real-time face capture via webcam
-🧠 Emotion detection using DeepFace
-🧑‍💻 Face recognition using encodings
-📊 Automatic attendance logging (CSV)
-⚡ Fast API endpoints using FastAPI
-🌐 CORS enabled for frontend integration
+## How It Works
 
-🛠️ Tech Stack
-Layer	Technology
-Backend	FastAPI
-AI / ML	DeepFace, face_recognition
-Computer Vision	OpenCV
-Data Handling	NumPy, CSV
-Runtime	Python
+```text
+React UI → FastAPI /recognize → webcam frame (OpenCV) → face detection
+        → encoding match (identity) → DeepFace (emotion) → CSV log → JSON response → spoken greeting
+```
 
-📂 Project Structure
+**Emotion logic:** instead of using the raw model output, the backend considers only Happy, Sad and Neutral and returns the one with the highest probability, which makes results more stable.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Backend | Python, FastAPI |
+| AI / ML | DeepFace, face_recognition |
+| Computer vision | OpenCV |
+| Data | NumPy, CSV |
+
+## Project Structure
+
+```text
 Face-emotion-detector/
-│── backend/
-│   ├── main.py              # FastAPI server
-│   ├── images/              # Known faces
-│
-│── frontend/                # UI
-│── face_reco/               # AI logic
-│── attendance_*.csv         # Logs
-│── package.json             # Node setup
+├── backend/
+│   ├── main.py          # FastAPI server
+│   └── images/          # Known faces (one photo per person)
+├── frontend/            # React UI
+├── face_reco/           # Recognition logic
+└── requirements.txt
+```
 
-⚙️ Installation & Setup
-1️⃣ Clone Repo
+## Setup
+
+```bash
 git clone https://github.com/garvmanchal/Face-emotion-detector.git
 cd Face-emotion-detector
-2️⃣ Install Python Dependencies
 pip install -r requirements.txt
-3️⃣ Run Backend (FastAPI)
+```
+
+Add one clear photo per person to `backend/images/`.
+
+**Run the backend**
+
+```bash
+cd backend
 uvicorn main:app --reload
+```
 
-👉 Server runs at:
+Server: http://127.0.0.1:8000
 
-http://127.0.0.1:8000
-▶️ API Endpoints
-🏠 Home
-GET /
+**Run the frontend**
 
-✔️ Check if backend is running
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-🧑‍💻 Recognize Face + Emotion
-GET /recognize
+## API Endpoints
 
-Returns:
+| Method | Path | Description |
+|---|---|---|
+| GET | `/` | Check that the backend is running |
+| GET | `/recognize` | Capture a frame, recognize the person, detect emotion, log attendance |
+| GET | `/test-emotion` | Debug endpoint for the emotion model |
 
-{
-  "user": "Garv",
-  "emotion": "happy",
-  "timestamp": "14:32:10"
-}
-🧪 Test Emotion Detection
-GET /test-emotion
+Example response from `/recognize`:
 
-✔️ Debug endpoint to verify emotion model
+```json
+{ "user": "Garv", "emotion": "happy", "timestamp": "14:32:10" }
+```
 
-🧠 How It Works (Actual Flow)
-Camera → Face Detection → Face Encoding → Identity Match → Emotion Detection → CSV Logging → API Response
-Webcam captures frame
-Face detected using OpenCV
-Encodings matched with stored faces
-Emotion detected using DeepFace
-Data stored in CSV
-API sends response
-😃 Emotion Detection Logic (Advanced 🔥)
+## Attendance Log
 
-Instead of raw output, system:
+A file `attendance_YYYY-MM-DD.csv` is created automatically, with the columns Name, Emotion and Time.
 
-Filters only Happy, Sad, Neutral
-Chooses highest probability
-Returns optimized result
+## Limitations and Roadmap
 
-👉 This improves accuracy & stability
+- The webcam is captured on the server, so the backend must run on the same machine as the camera. Planned: capture in the browser and send frames to the API so it can be deployed.
+- [ ] Store attendance in a database (MongoDB / MySQL)
+- [ ] Deploy the backend
+- [ ] Analytics dashboard
 
-📊 Attendance System
-Auto-generated CSV file:
-attendance_YYYY-MM-DD.csv
-Stores:
-Name
-Emotion
-Time
+## Author
 
-🚧 Future Improvements
-📊 Database (MongoDB/MySQL)
-🌐 Deploy backend (Render / AWS)
-📱 Mobile/Web App integration
-📈 Analytics dashboard
-
-👨‍💻 Author:
-
-Garv Manchal
-BTech CSE | Python/Backend Developer | FastAPIs | AI Developer
-
-⭐ Support
-
-If you like this project:
-
-⭐ Star the repo
-🍴 Fork it
-🚀 Share it
-🧠 Vision
-
-"Building intelligent systems that understand humans — not just commands."
+**Garv Manchal** — B.Tech CSE (2023–2027)
+[LinkedIn](https://linkedin.com/in/garvmanchal) · [GitHub](https://github.com/garvmanchal)
